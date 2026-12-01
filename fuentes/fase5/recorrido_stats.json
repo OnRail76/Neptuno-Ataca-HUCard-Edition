@@ -1,0 +1,11 @@
+{
+  "air_entries": 177,
+  "max_air": 10,
+  "max_hostiles": 16,
+  "max_ground_tanks": 2,
+  "tank_positions": 4070,
+  "turret_positions": 2775,
+  "soldier_positions": 1490,
+  "tank_units": 22,
+  "frames": 2872
+}

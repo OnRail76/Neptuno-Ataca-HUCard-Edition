@@ -1,0 +1,24 @@
+NEPTUNO ATACA — PC ENGINE EDITION / SIRIA RC3
+Tony C. Ware
+ROM de prueba independiente de la fase 03. RUN en el titulo.
+Desierto continuo de dunas onduladas, sin campos rectangulares; cinco
+mesetas puntuales, siete conjuntos arquitectonicos originales, carreteras
+continuas y 15 emplazamientos. 691 patrones exactos de terreno.
+Director: nueve plazas de tanque distribuidas en tres grupos de tres,
+ciclo de 512 pixeles de scroll; 51 entradas en el recorrido sin disparos,
+maximo tres simultaneos. Inicio de 80 cuadros sin tanques y 384 cuadros
+sin tanques en total. No coinciden convoyes en carreteras opuestas.
+Cuatro impactos por tanque, cadenas animadas, LED rojo, sin reaparicion
+hasta el siguiente ciclo. Dos patrullas de infanteria; 24 cazas en la prueba.
+TANQUE MAESTRO, hitpoint LED RC6, HUD, sonido PSG y eventos sin cambios.
+64 entradas SAT. ROM de 256 KiB. No contiene todavia la campana enlazada.
+Reconstruir (Python 3, numpy, pillow, scipy):
+ python siria_build.py
+ python tank_sprites_build.py
+ python tanque_maestro_build.py
+ python build.py
+ python verify.py
+ python smoke_cpu.py
+Las imagenes nativas proceden del mapa exacto de la ROM, no son capturas.
+Las pruebas son de instrucciones, no de tiempos de VDC, raster ni audio.
+mediterraneo_base/ conserva recursos de referencia RC6. No modificar.

@@ -1,0 +1,16 @@
+{
+  "world": [
+    256,
+    3072
+  ],
+  "used": 942,
+  "reused_patterns": 100,
+  "new_patterns": 842,
+  "reused_cells": 8833,
+  "total_cells": 12288,
+  "source_exact_patterns": 942,
+  "approximate_natural_cells": 0,
+  "turrets": 15,
+  "patrols": 8,
+  "architecture_complexes": 7
+}

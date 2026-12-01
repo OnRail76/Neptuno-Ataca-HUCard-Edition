@@ -1,0 +1,16 @@
+NEPTUNO ATACA — PC ENGINE — V1.0
+Tony C. Ware
+ROM única de 1 MiB. Versión oficial aprobada; no usar las ROM internas de las carpetas faseN, que son objetos intermedios con bancos de campaña.
+
+CAMBIOS
+Siria: dunas conservadas y retocadas, líneas centrales corregidas, oasis sustituido por fortificación, mayor frecuencia de fuego aéreo y terrestre, anclajes de las 15 torretas comprobados contra el mapa. Francia: nuevo trazado nocturno, mansardas, plazas, avenidas de 24 px, siete puentes, río con salida lateral, Arc de Triomphe, Louvre, Campo de Marte, seis tanques de patrulla y 15 torretas; más presión aérea. El Eiffel conserva sus ataques especiales; se limpian sus dos entradas SAT de rayo y se esconden fuera del campo al terminar. Se debe confirmar el defecto de banda blanca en emulador, así como la alineación de torretas.
+Jefes: Acorazado (salvas/abanico), RODAS II (anillos/espirales), Tanque Maestro (fuego cruzado/salvas dirigidas), Eiffel (ojos, emisores y rayo), Trono (cortinas/abanicos cruzados). Barcelona: vuelve RODAS II a mitad de recorrido, 80 impactos en 4 módulos, cámara detenida durante la batalla, anillos y ráfagas giratorias, después continúa el mapa y se recupera el banco de gráficos del Trono Helado XV. Se mantienen los gráficos de Barcelona y el final ilustrado.
+Música: se conserva el arreglo musical de desarrollo (5 temas de fase y uno común de jefe, 150 BPM nominales). Aún pendiente de valoración sonora en emulador y pulido de temas.
+
+CONTROLES
+En título, abajo, abajo, RUN: selector oculto e invencibilidad. Izquierda/derecha para elegir; RUN para iniciar. RUN normal inicia Mediterráneo sin truco.
+
+COMPILACIÓN
+Python 3, Pillow, numpy, scikit-learn. Los mapas modificados ya vienen generados. Para regenerarlos: python fase3/siria_build.py; python fase4/francia_build.py. Compilar: python build_campaign.py.
+Pruebas: python test_campaign.py; python test_music.py; python test_revision3.py; python test_pressure.py 0 (repetir con 1, 2, 3, 4). La prueba de presión del nivel 5 termina al aparecer RODAS II. Las pruebas CPU ejecutan código máquina y validan datos y escrituras de registros, no temporización exacta del VDC/VCE ni audio físico. No equivalen a jugar una campaña real en emulador. El director aprobó la compilación como V1.0; las pruebas funcionales no certifican el comportamiento en hardware real.
+Las notas antiguas se mantienen como historial. Las previsualizaciones de mapa provienen de los patrones nativos, no son capturas de emulador.

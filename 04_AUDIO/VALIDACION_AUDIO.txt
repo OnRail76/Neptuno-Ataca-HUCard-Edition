@@ -1,0 +1,8 @@
+Theme 1 all 1152 frames and loop verified
+Theme 2 all 1152 frames and loop verified
+Theme 3 all 1152 frames and loop verified
+Theme 4 all 1152 frames and loop verified
+Theme 5 all 1152 frames and loop verified
+Theme 6 all 1152 frames and loop verified
+FX priority and uninterrupted melody/bass during ordinary explosions verified
+Music called by 100 natural gameplay frames across all five stages

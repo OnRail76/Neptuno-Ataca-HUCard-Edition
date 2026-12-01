@@ -1,0 +1,17 @@
+BOOT, title sparkle, RUN and full game frame: OK
+DEATH: 30-frame pause, 120 protected frames after respawn: OK
+WEAPON 3: three independent blue lasers, straight and spread: OK
+TURRET: exact world position and camera-relative sprite anchor: OK
+RC2 REWARDS: 2 weapon upgrades, no repairs at full life, 24 kills minimum between repair offers, 2 offers maximum per phase: OK
+RC2 HUD: live score and life icons, no boss health routine: OK
+RC4 GAME OVER: last life, death pause, 180 updates, native screen, return to title: OK
+RC4 STAGE CLEAR: dedicated page after final explosion, HUD unchanged: OK
+RC4 PINZA: both sides converge and exit downwards, no lingering or wrap: OK
+RC5 AIR: actual SAT coordinates and pose agree with X displacement, stable straight flight across 90 updates: OK
+RC6 LED: player palette 4 only, 326/511 pulse, SAT unchanged size; 432 projectile positions including screen edges, exact 3x3 vs 2x2 overlap, invulnerability: OK
+TRONO: late cadence 16 volleys in 256 frames, peak 16/16 hostile projectiles: OK
+TRONO: arrival, warning, four attack patterns, independent guns and core, 12 peak bullets, 192 hits, destruction and victory: OK
+BARCELONA: FASE 05, 384 BAT rows, 1024 pattern load, arrival, 180-frame hold, boss and victory, 22 tanks, 4070 exact asphalt positions: OK
+Tank destruction: four hits, no respawn in same patrol: OK
+Wave director: three progressively faster cadences (80/72/64), real code: OK
+FULL SCROLL: {'air_entries': 177, 'max_air': 10, 'max_hostiles': 16, 'max_ground_tanks': 2, 'tank_positions': 4070, 'turret_positions': 2775, 'soldier_positions': 1490, 'tank_units': 22, 'frames': 2872}

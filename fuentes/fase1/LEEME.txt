@@ -1,0 +1,68 @@
+NEPTUNO ATACA — PC ENGINE EDITION — FASE 1 RC6 (2026)
+Tony C. Ware
+
+Candidato experimental de la fase Mediterráneo. Basado en RC5 validada por el usuario.
+ROM HuCard de 256 KiB. Abrir el fichero .pce con un emulador PCE.
+RUN inicia la partida, cruceta mueve el Cielo Rojo, I dispara.
+
+- Título original con destellos de sprite pseudoaleatorios, fundido, brillo y un breve timbre PSG.
+- 3072 píxeles de escenario, aprox. 48 segundos antes del aviso del jefe.
+- 15 torretas de suelo en sus bases originales, cuatro direcciones, 4 impactos.
+- 8 rutas de patrulla del soldado neptuniano verde; sin cambios en su gráfico ni navegación.
+- 12 plazas de enemigos aéreos, 16 proyectiles hostiles, 9 proyectiles propios.
+- Serpientes en ambos sentidos, bloque, lluvia, pinza, kamikaze, francotirador, cuñas bonus.
+- 3 niveles de disparo, amarillo simple/doble y azul triple con apertura; P y reparación.
+- Mejoras de arma cada seis bajas mientras no se alcance el máximo. Reparaciones: sólo con menos de tres vidas y arma máxima, al menos 24 bajas entre ofertas, máximo dos ofertas por fase.
+- Muerte: explosión grande más dos detonaciones, sonido pesado, pausa de 30 fotogramas,
+  reaparición con 120 fotogramas de invulnerabilidad parpadeante (2 s a 60 Hz).
+- Acorazado Glacial: aviso y alarma, entrada, cuatro módulos de 32 impactos,
+  sin barra de resistencia visible, disparos en abanico, barrido, radial y espiral,
+  aceleración con poca resistencia, 44 detonaciones encadenadas y estallido final.
+- HUD superior rediseñado, basado en el original SMS: marcos metálicos, letras ámbar y siluetas de naves rojas.
+- RC4: HUD permanente sin avisos ni mensajes de transición. Pantallas independientes:
+  PELIGRO: JEFE ACERCÁNDOSE (rojo intermitente, marco y alarma, 120 fotogramas),
+  GAME OVER (180 fotogramas y tono descendente PSG tras la última explosión),
+  FASE 1 COMPLETADA (tras el estallido final). Regreso al título.
+- Banco tipográfico en tres tamaños (base 5x7 y dos escalas enteras), con acentos,
+  números y signos. Sheet PNG y diccionario de glifos incluidos; la fuente del HUD
+  de RC2 se conserva. Los mensajes usan tiles propios, 6176 bytes VRAM.
+- El aviso suspende las actualizaciones de combate; el jefe entra al concluir.
+  Fase 2 todavía no incluida.
+
+RC4 — Correcciones de la prueba RC3
+- Pantallas de evento: negro opaco (índice 5 de paleta 2), color global VCE 0 negro durante el evento y restaurado al volver al combate.
+- Pinza lateral: conserva convergencia durante 49 actualizaciones; después desciende a 2 px/fotograma hasta salir por abajo.
+- Resto del juego sin cambios de diseño.
+
+RC5 — Estabilidad visual de enemigos aéreos
+- Interceptor y cuña: tres poses con centro del fuselaje idéntico. La pose depende del desplazamiento X real, no del reloj de animación.
+- Vuelo recto: patrón fijo; sin alternancia entre dibujos distintos.
+- Bombardero y satélite: patrones secundarios de luz que no alteran la silueta, preparados para fases posteriores (aún no activos).
+- 256 bytes adicionales de patrones; resto de recursos binarios intactos.
+- No se cambia trayectoria, velocidad, resistencia ni director.
+
+RC6 — Hitpoint de precisión
+- LED de un píxel en (16,15) de cada sprite 32×32 del Cielo Rojo (coordenadas desde 0).
+- Paleta de sprite 4 exclusiva; alternancia cian/blanco cada 16 fotogramas, sin sprites extra.
+- Zona de daño 3×3, núcleo blanco de los proyectiles hostiles 2×2; se evalúa su solapamiento.
+- Colisiones de cuerpos aéreos: rectángulo enemigo 16×16 contra el hitpoint, sin alas del jugador.
+- Colisión del jefe: envolvente por fila del casco nativo con margen de un píxel (no distingue huecos interiores).
+- No se cambian recogida de premios, director, movimiento, disparos propios, sonido, mapas ni muerte.
+
+COMPILACIÓN
+Python 3 + Pillow + NumPy. Ejecutar python3 build.py. Los datos nativos ya están incluidos.
+Los scripts de recursos son opcionales; para reconstruir desde el arte fuente usar
+map_build.py, rc_assets.py, ground_build.py, sprite_build.py y title_build.py
+antes de build.py (NumPy y SciPy para los generadores). No es necesario instalar
+un compilador externo: build.py emite código máquina HuC6280.
+
+VALIDACIÓN
+python3 verify.py verifica los recursos nativos desde ROM y las regiones VRAM.
+python3 smoke_cpu.py ejecuta las rutinas reales de la ROM mediante un harness de
+instrucciones HuC6280. No es un emulador de hardware completo ni reproduce
+los tiempos del VDC o el PSG. Ver VALIDACION.txt.
+Pendientes: comprobar el rendimiento y la ausencia de parpadeo de sprites en
+emulador/consola; validar la nueva zona de impacto y la visibilidad del LED mediante juego real. Los patrones no son una reproducción exacta de los guiones
+SMS, sino una adaptación al campo PCE. Puntos provisionales: 25 por baja/módulo.
+La banda blanca del título se trata mediante color negro de borde y BAT completa;
+comprobar en el emulador si permanece.

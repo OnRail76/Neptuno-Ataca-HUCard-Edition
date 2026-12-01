@@ -1,0 +1,23 @@
+BOOT, title sparkle, RUN and full game frame: OK
+DEATH: 30-frame pause, 120 protected frames after respawn: OK
+WEAPON 3: three independent blue lasers, straight and spread: OK
+TURRET: exact world position and camera-relative sprite anchor: OK
+BOSS: warning, arrival, 5 modules / 184 hits, danmaku, 44 chained detonations and stage clear: OK
+BOSS SAT: 64 entries exactly; no overflow of SAT allocation. Functional CPU harness only, not video/audio timing.
+RC2 REWARDS: 2 weapon upgrades, no repairs at full life, 24 kills minimum between repair offers, 2 offers maximum per phase: OK
+RC2 HUD: live score and life icons, no boss health routine: OK
+RC4 WARNING: native event page, 120 frame dispatches, no HUD/terrain changes; normal display restored: OK
+RC4 GAME OVER: last life, death pause, 180 updates, native screen, return to title: OK
+RC4 STAGE CLEAR: dedicated page after final explosion, HUD unchanged: OK
+RC4 PINZA: both sides converge and exit downwards, no lingering or wrap: OK
+RC5 AIR: actual SAT coordinates and pose agree with X displacement, stable straight flight across 90 updates: OK
+RC6 LED: player palette 4 only, 326/511 pulse, SAT unchanged size; 432 projectile positions including screen edges, exact 3x3 vs 2x2 overlap, invulnerability: OK
+RC6 BODY: air bounds and boss row envelope use shared cockpit point: OK
+FRANCE: all 384 BAT rows, 1024 terrain patterns, FASE 04, live EIFFEL MUTANTE trigger and palette 5: OK
+EIFFEL MUTANTE: four firing ports aligned to visible modules; destroyed ports skipped: OK
+EIFFEL MUTANTE FRAME PATH: last scroll pixel -> warning -> approach -> 184 hits -> explosion -> FASE COMPLETADA: OK
+RC3 BEAM: 24-frame charge, 24-frame firing timer, 2 SAT pieces, exact cockpit collision, independent destruction and disabled permanently: OK
+RC5 PATROLS: six tanks, 1200 complete opaque footprints on road, exact 24px HUD correction, 15px patrol, <=0.25px/frame, no respawn, 64 SAT entries: OK
+
+Comparacion binaria RC4: tiles.bin, tiles_extra.bin, mapa_bat_logico.bin, paleta_vce.bin, francia_pal.bin, ground_routes.bin, turrets.json, rc_art.bin, rc_logic.py, eiffel_ataque.bin, eiffel_dano.bin, eiffel_rayo.bin, sprites_pce.bin intactos.
+Prueba funcional, no emulacion grafica/sonora ciclo-exacta.

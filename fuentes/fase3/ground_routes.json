@@ -1,0 +1,20 @@
+[
+  {
+    "x": 40,
+    "y": 2800,
+    "dx": 0,
+    "dy": 1,
+    "length": 16,
+    "frames": 64,
+    "kind": "soldier"
+  },
+  {
+    "x": 216,
+    "y": 704,
+    "dx": 0,
+    "dy": 1,
+    "length": 16,
+    "frames": 64,
+    "kind": "soldier"
+  }
+]

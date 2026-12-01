@@ -1,0 +1,36 @@
+BARCELONA RC3 / TRONO HELADO XV
+SHA256 79512aa25ed61032b5457503fcb1cd019829e5f045b2d27485b81e79be5a87db
+
+ROM 256 KiB; mapa reconstruido exacto; BAT titulo 64x64 completo con filas invisibles negras; 41 imagenes decodificadas desde ROM; VRAM sin solapamientos.
+SHA256: 79512aa25ed61032b5457503fcb1cd019829e5f045b2d27485b81e79be5a87db
+Comprobacion estatica de recursos; el harness de CPU se ejecuta por separado.
+Soldado verde: patrones exactos y paleta independiente; 512 posiciones de patrulla verificadas en carretera.
+Titulo: 8 pasos de fundido y 8 de brillo, color 0 negro, paletas independientes.
+RC: 15 emplazamientos exactos, maximo 4 visibles, 6 piezas del jefe reconstruidas desde ROM, sin solapamientos VRAM.
+RC4: 204 tiles de eventos (6528 bytes), 3 BAT independientes, paleta propia; SAT y terreno intactos.
+RC5 AIR: fuselage locked to same 8 central columns in three poses; optional LEDs preserve silhouette.
+RC2: 512 bytes alternate reactor illumination, independent VRAM region.
+RC3: damaged reactor and ice bullet palette in independent regions, no VRAM overlaps; extra boss code bank.
+
+BOOT, title sparkle, RUN and full game frame: OK
+DEATH: 30-frame pause, 120 protected frames after respawn: OK
+WEAPON 3: three independent blue lasers, straight and spread: OK
+TURRET: exact world position and camera-relative sprite anchor: OK
+RC2 REWARDS: 2 weapon upgrades, no repairs at full life, 24 kills minimum between repair offers, 2 offers maximum per phase: OK
+RC2 HUD: live score and life icons, no boss health routine: OK
+RC4 GAME OVER: last life, death pause, 180 updates, native screen, return to title: OK
+RC4 STAGE CLEAR: dedicated page after final explosion, HUD unchanged: OK
+RC4 PINZA: both sides converge and exit downwards, no lingering or wrap: OK
+RC5 AIR: actual SAT coordinates and pose agree with X displacement, stable straight flight across 90 updates: OK
+RC6 LED: player palette 4 only, 326/511 pulse, SAT unchanged size; 432 projectile positions including screen edges, exact 3x3 vs 2x2 overlap, invulnerability: OK
+TRONO: late cadence 16 volleys in 256 frames, peak 16/16 hostile projectiles: OK
+TRONO: arrival, warning, four attack patterns, independent guns and core, 12 peak bullets, 192 hits, destruction and victory: OK
+BARCELONA: FASE 05, 384 BAT rows, 1024 pattern load, arrival, 180-frame hold, boss and victory, 22 tanks, 4070 exact asphalt positions: OK
+Tank destruction: four hits, no respawn in same patrol: OK
+Wave director: three progressively faster cadences (80/72/64), real code: OK
+
+ {'air_entries': 177, 'max_air': 10, 'max_hostiles': 16, 'max_ground_tanks': 2, 'tank_positions': 4070, 'turret_positions': 2775, 'soldier_positions': 1490, 'tank_units': 22, 'frames': 2872}
+
+
+Mapa, paletas, rutas, torretas, convoyes y mascara de carreteras: identicos a RC2.
+Simulador funcional, no ciclo-exacto; pendiente de emulador/hardware.

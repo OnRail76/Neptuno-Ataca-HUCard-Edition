@@ -1,0 +1,8 @@
+ROM 256 KiB; mapa reconstruido exacto; BAT titulo 64x64 completo con filas invisibles negras; 41 imagenes decodificadas desde ROM; VRAM sin solapamientos.
+SHA256: 786115ab14bb4c7fafede93a105de0838f952423ac47391b3035fd82d38cd294
+Comprobacion estatica de recursos; el harness de CPU se ejecuta por separado.
+Soldado verde: patrones exactos y paleta independiente; 512 posiciones de patrulla verificadas en carretera.
+Titulo: 8 pasos de fundido y 8 de brillo, color 0 negro, paletas independientes.
+RC: 15 emplazamientos exactos, maximo 4 visibles, 6 piezas del jefe reconstruidas desde ROM, sin solapamientos VRAM.
+RC4: 216 tiles de eventos (6912 bytes), 3 BAT independientes, paleta propia; SAT y terreno intactos.
+RC5 AIR: fuselage locked to same 8 central columns in three poses; optional LEDs preserve silhouette.

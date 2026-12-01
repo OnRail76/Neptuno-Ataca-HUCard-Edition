@@ -1,0 +1,12 @@
+NEPTUNO ATACA PCE — V1.0 — MOTOR MUSICAL
+Documentación del arreglo musical incorporado a la versión oficial V1.0.
+Referencia artística: FutureDark, Ejemplo de Nivel Shooter (MP3 aportado por su autor).
+Arreglos originales de prueba, no transcripción literal ni reproducción de MP3.
+150 BPM nominales a 60 cuadros/s; 192 semicorcheas (12 compases) por bucle, 19,2 s.
+Cinco temas de fase y un tema provisional común de jefe. Todavía sin música propia de título, victoria ni final.
+Canales PSG: 0 disparo, 1 proyectil enemigo; 2 arpegio/explosión tonal; 3 melodía/muerte tonal; 4 percusión/ruido explosión; 5 bajo/ruido muerte. Efectos prioritarios, sin DDA ni muestras PCM. Aviso y Game Over conservan audio original.
+El canal 5 tiene una nueva onda armónica de 32 muestras, que no altera su efecto de ruido. La melodía y el bajo no son interrumpidos por explosiones ordinarias.
+Compilar: python build_campaign.py
+Pruebas: python test_campaign.py; python test_music.py
+Render aproximado de los registros reales del driver: python render_music.py (requiere numpy; ejecutar test_music.py antes). No reproduce exactamente el LFSR, la mezcla analógica ni la temporización de un emulador PCE. El MP3 de muestra está normalizado y no sirve para juzgar el balance de volumen real con efectos.
+Pruebas: seis bucles completos de 1152 frames, prioridad de canales, ejecución en las cinco fases y regresión de transiciones/selector/final. Pendiente escuchar la ROM en emulador y comprobar coste de CPU en tiempo real.

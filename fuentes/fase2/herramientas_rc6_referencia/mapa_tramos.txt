@@ -1,0 +1,2 @@
+3072x256; 1123 patrones exactos de origen; 1024 patrones usados; 636 posiciones de objetos protegidas. Uniones comprobadas: mar en 16 filas de píxeles alrededor de cada límite.
+[('sea', 240), ('full', 568), ('sea', 64), ('right', 568), ('sea', 64), ('left', 568), ('sea', 64), ('full_no_islands', 568), ('sea', 368)]

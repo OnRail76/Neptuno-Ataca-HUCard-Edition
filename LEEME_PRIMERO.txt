@@ -1,0 +1,18 @@
+NEPTUNO ATACA — PC ENGINE EDITION
+THE ULTIMATE EUROSHOOTER / EL EUROSHOOTER DEFINITIVO
+Tony C. Ware · Diciembre de 2026
+
+Edición definitiva de archivo. V1.0 oficial (FUMATA). La ROM conserva exactamente el código máquina aprobado.
+01_JUEGO: ROM lista para cargar en emulador PCE, más ZIP completo del proyecto V1.0 con fuentes y pruebas. Usar la ROM de campaña, no las ROM intermedias de fase.
+02_CARATULAS: JAPÓN = oficial. OCCIDENTAL = alternativa. PNG originales y reescalados 3072×4096, 300 ppp nominales, sin deformar ni recortar. No se han regenerado los diseños ni se afirma que el detalle sea UHD nativo.
+03_ATLAS: sheet industrial recuperado del archivo original, PNG 1536×1024 y reescalado 4608×3072. Recursos gráficos del juego en cinco carpetas (sprites individuales, mapas completos y ventanas), más final ilustrado y nativo. Las ventanas son reconstrucciones de recursos, no capturas del emulador. El ZIP de proyecto contiene los binarios y generadores.
+04_AUDIO: referencia musical de FutureDark y muestra PSG generada a partir de registros; no equivale a una grabación de consola. Datos del motor musical.
+05_HISTORIA: folleto SMS V0.7 R3, artes de archivo, capturas auténticas aportadas por el director durante pruebas y mapas históricos disponibles.
+06_DOCUMENTACION: dossier PDF ilustrado (34 páginas), instrucciones de compilación, resultados registrados de validación y SHA-256 de ROM. Para compilar la V1.0 consultar LEEME_V1.0.txt.
+
+Licencias y créditos: se conservan las condiciones originales del código y de los recursos artísticos/sonoros. No se conceden nuevas licencias. No se incluye software de emulación.
+
+Verificar desde la raíz de la carpeta en Linux:
+    sha256sum -c SHA256_ARCHIVO.txt
+
+La edición de archivo no implica una nueva certificación de hardware. Las pruebas funcionales recogidas en los registros no sustituyen una partida completa en consola o emulador.

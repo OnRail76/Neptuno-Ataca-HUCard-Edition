@@ -1,0 +1,9 @@
+Boot + ordinary RUN, phase 1: [255, 248, 105, 2, 15, 6, 7, 0]
+Transition 1 -> 2 score + lives preserved
+Transition 2 -> 3 score + lives preserved
+Transition 3 -> 4 score + lives preserved
+Transition 4 -> 5 score + lives preserved
+Ending exact tile/BAT/palette transfer verified
+Ending RUN -> title
+Down Down RUN -> secret selector, left wraps to phase 5, invincibility: OK
+Game over -> title

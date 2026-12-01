@@ -1,0 +1,13 @@
+{
+  "world": [
+    256,
+    3072
+  ],
+  "used": 640,
+  "free": 384,
+  "approximate_cells": 0,
+  "turrets": 15,
+  "infantry": 2,
+  "tanks": 9,
+  "complexes": 7
+}

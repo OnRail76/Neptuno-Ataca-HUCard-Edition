@@ -1,0 +1,9 @@
+NEPTUNO ATACA — PC ENGINE — FRANCIA RC5 / Tony C. Ware
+ROM independiente de prueba, arranca en fase 04. RUN inicia; direcciones y botón I disparan.
+París nocturno: 3072 px, Sena, siete puentes, arquitectura clásica y plazas, jardines y aproximación a la fortaleza Eiffel. 1007 patrones exactos. 15 plataformas, 8 rutas de infantería. Tres parejas de tanques-patrulla (seis en total) sobre tres puentes del Sena, con calzada de 16 px. Anclaje al mapa, recorrido horizontal de 15 px, un pixel cada cuatro cuadros, giro al extremo y salida por scroll. Cuatro impactos por tanque, cadenas animadas y fuego ocasional. Dos plazas de cazas reutilizadas, maximo 10 aereos en vez de 12; 8 patrullas de infanteria intactas.
+Jefe Eiffel Mutante rediseñado desde arte aprobado, 96x96, expresión corregida sobre el labio original, mentón fijo, cinco módulos (160 impactos de ojos y laterales + 24 de la boca), rayo vertical central con 24 cuadros de carga y 24 de emisión, núcleo dañino de 6 píxeles. La boca se oscurece al destruirla y pierde el rayo inmediatamente. Muralla fija tras la entrada. 64 entradas SAT, dos reutilizadas para el rayo. 44 explosiones encadenadas.
+Motor de Grecia RC1 (deriva de Mediterráneo RC6); hitpoint 3x3 con LED, tres armas, eventos independientes. Director con serpientes, pinzas, francotiradores, bloque, kamikazes y bonus.
+Recompilar: python francia_build.py; python eiffel_build.py; python convoy_art.py; python build.py; python verify.py; python smoke_cpu.py. Dependencias Python: Pillow, NumPy.
+ROM 256 KiB. No se modifican las ROM de las otras fases. Aún no están enlazadas; patrones de los tres primeros jefes pendientes de diferenciación. Pruebas estáticas y simulador de instrucciones, no emulación gráfica o audio ciclo-exacta.
+
+Vista previa: python render_boss.py. Reconstrucción de VRAM y SAT del código ejecutado con estados de combate preparados; no captura de emulador.

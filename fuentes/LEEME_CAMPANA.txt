@@ -1,0 +1,5 @@
+NEPTUNO ATACA — PC ENGINE — V1.0
+Tony C. Ware
+
+La ROM oficial es NEPTUNO_ATACA_PCE_V1.0.pce. Consulta LEEME_V1.0.txt para instrucciones, compilación y validación.
+Las ROM de fase son intermedias de desarrollo, no versiones jugables independientes.

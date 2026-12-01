@@ -1,0 +1,33 @@
+ROM 256 KiB; mapa reconstruido exacto; BAT titulo 64x64 completo con filas invisibles negras; 41 imagenes decodificadas desde ROM; VRAM sin solapamientos.
+SHA256: 38b0079e05c32e325c0ef3b7cf2fcb88c0eebf1c73c56b2ee258e80668756dd8
+Comprobacion estatica de recursos; el harness de CPU se ejecuta por separado.
+Soldado verde: patrones exactos y paleta independiente; 128 registros de rutas de infanteria verificados en carretera.
+Titulo: 8 pasos de fundido y 8 de brillo, color 0 negro, paletas independientes.
+RC: 15 emplazamientos exactos, maximo 4 visibles, 6 piezas del jefe reconstruidas desde ROM, sin solapamientos VRAM.
+RC4: 206 tiles de eventos (6592 bytes), 3 BAT independientes, paleta propia; SAT y terreno intactos.
+RC5 AIR: fuselage locked to same 8 central columns in three poses; optional LEDs preserve silhouette.
+
+/mnt/data/NEPTUNO_PCE_SIRIA_RC3/smoke_cpu.py:220: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  assert len(set(img.getdata()))>2
+BOOT, title sparkle, RUN and full game frame: OK
+DEATH: 30-frame pause, 120 protected frames after respawn: OK
+WEAPON 3: three independent blue lasers, straight and spread: OK
+TURRET: exact world position and camera-relative sprite anchor: OK
+BOSS: warning, arrival, 4 modules / 160 hits, danmaku, 44 chained detonations and stage clear: OK
+BOSS SAT: 64 entries exactly; no overflow of SAT allocation. Functional CPU harness only, not video/audio timing.
+RC2 REWARDS: 2 weapon upgrades, no repairs at full life, 24 kills minimum between repair offers, 2 offers maximum per phase: OK
+RC2 HUD: live score and life icons, no boss health routine: OK
+RC4 WARNING: native event page, 120 frame dispatches, no HUD/terrain changes; normal display restored: OK
+RC4 GAME OVER: last life, death pause, 180 updates, native screen, return to title: OK
+RC4 STAGE CLEAR: dedicated page after final explosion, HUD unchanged: OK
+RC4 PINZA: both sides converge and exit downwards, no lingering or wrap: OK
+RC5 AIR: actual SAT coordinates and pose agree with X displacement, stable straight flight across 90 updates: OK
+RC6 LED: player palette 4 only, 326/511 pulse, SAT unchanged size; 432 projectile positions including screen edges, exact 3x3 vs 2x2 overlap, invulnerability: OK
+RC6 BODY: air bounds and boss row envelope use shared cockpit point: OK
+SIRIA: all 384 BAT rows, 1024 terrain patterns, FASE 03, live TANQUE MAESTRO trigger and palette 5: OK
+TANQUE MAESTRO: four firing ports aligned to visible modules; destroyed ports skipped: OK
+TANQUE MAESTRO FRAME PATH: last scroll pixel -> warning -> approach -> 160 hits -> explosion -> FASE COMPLETADA: OK
+SIRIA RC3 TANKS: 51 entries; max 3; 384 frames without tanks; 80-frame clear opening; no simultaneous opposing roads; exact SAT and no visible respawn: OK
+SIRIA AIR: 24 aircraft entries, peak 3; exact 64 SAT entries across full scroll: OK
+
+Prueba de emulador PCE real pendiente.

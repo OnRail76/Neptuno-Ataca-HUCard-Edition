@@ -1,0 +1,77 @@
+Boot + ordinary RUN, phase 1: [255, 248, 105, 2, 15, 6, 7, 0]
+Transition 1 -> 2 score + lives preserved
+Transition 2 -> 3 score + lives preserved
+Transition 3 -> 4 score + lives preserved
+Transition 4 -> 5 score + lives preserved
+Ending exact tile/BAT/palette transfer verified
+Ending RUN -> title
+Down Down RUN -> secret selector, left wraps to phase 5, invincibility: OK
+Game over -> title
+Theme 1 all 1152 frames and loop verified
+Theme 2 all 1152 frames and loop verified
+Theme 3 all 1152 frames and loop verified
+Theme 4 all 1152 frames and loop verified
+Theme 5 all 1152 frames and loop verified
+Theme 6 all 1152 frames and loop verified
+FX priority and uninterrupted melody/bass during ordinary explosions verified
+Music called by 100 natural gameplay frames across all five stages
+RODAS II mid-stage: exact art/palette, frozen camera, radial 8-shot attack OK
+RODAS II: 80 diagnostic hits, destruction, camera resumes, final Trono reload and all five HPs OK
+Eiffel: two beam entries fully cleared and displaced beyond display after attack
+Phase 3: 15 turret world anchors checked against source map coordinates
+Phase 4: 15 turret world anchors checked against source map coordinates
+Boss 1 volley counts [3, 2] directions [[(112, 85, 2, 1), (112, 85, 0, 2), (112, 85, 1, 1)], [(136, 85, 0, 2), (136, 85, 1, 1)]]
+Boss 2 volley counts [5, 8] directions [[(108, 89, 0, 2), (108, 89, 1, 1), (108, 89, 1, 0), (108, 89, 1, 255), (108, 89, 0, 254)], [(132, 89, 0, 2), (132, 89, 1, 1), (132, 89, 1, 0), (132, 89, 1, 255), (132, 89, 0, 254), (132, 89, 2, 255), (132, 89, 2, 0), (132, 89, 2, 1)]]
+Boss 3 volley counts [2, 3] directions [[(108, 89, 0, 2), (108, 89, 1, 1)], [(132, 89, 2, 1), (132, 89, 0, 2), (132, 89, 1, 1)]]
+[
+  {
+    "stage": 1,
+    "frames": 2872,
+    "air_entries": 176,
+    "hostile_new_slots": 231,
+    "peak_air": 12,
+    "peak_bullets": 12,
+    "mean_air": 8.43,
+    "mean_bullets": 5.91
+  },
+  {
+    "stage": 2,
+    "frames": 2872,
+    "air_entries": 176,
+    "hostile_new_slots": 239,
+    "peak_air": 12,
+    "peak_bullets": 11,
+    "mean_air": 8.43,
+    "mean_bullets": 6.18
+  },
+  {
+    "stage": 3,
+    "frames": 2872,
+    "air_entries": 48,
+    "hostile_new_slots": 390,
+    "peak_air": 4,
+    "peak_bullets": 16,
+    "mean_air": 3.27,
+    "mean_bullets": 9.18
+  },
+  {
+    "stage": 4,
+    "frames": 2872,
+    "air_entries": 167,
+    "hostile_new_slots": 451,
+    "peak_air": 10,
+    "peak_bullets": 16,
+    "mean_air": 8.22,
+    "mean_bullets": 11.52
+  },
+  {
+    "stage": 5,
+    "frames": 1436,
+    "air_entries": 82,
+    "hostile_new_slots": 169,
+    "peak_air": 10,
+    "peak_bullets": 16,
+    "mean_air": 7.88,
+    "mean_bullets": 8.43
+  }
+]
