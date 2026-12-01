@@ -1,0 +1,15 @@
+VALIDACIÓN FUNCIONAL V1.1
+SHA-256 f51174f82e7f40cb4314bbf95fead31068654a3f5dc3730770103ca533cd617f
+
+Pruebas de campaña, jefes, música y daño/salvas: PASS.
+Recorrido sin disparar de cada fase hasta el jefe final; derrota de RODAS II intermedio forzada en diagnóstico.
+
+{'stage': 1, 'frames': 2872, 'insect': 48, 'wedge': 78, 'interceptor': 48, 'heavy': 2, 'salvos': {'3': 6}, 'hostile_new_slots': 242, 'peak_air': 12, 'peak_bullets': 15, 'peak_visible_cells_per_line': 10, 'lines_over_16_total': 0}
+{'stage': 2, 'frames': 2872, 'insect': 96, 'interceptor': 24, 'wedge': 57, 'heavy': 3, 'salvos': {'3': 9}, 'hostile_new_slots': 261, 'peak_air': 11, 'peak_bullets': 16, 'peak_visible_cells_per_line': 10, 'lines_over_16_total': 0}
+{'stage': 3, 'frames': 2872, 'insect': 24, 'interceptor': 25, 'heavy': 4, 'salvos': {'5': 5, '3': 3}, 'hostile_new_slots': 373, 'peak_air': 4, 'peak_bullets': 16, 'peak_visible_cells_per_line': 11, 'lines_over_16_total': 0}
+{'stage': 4, 'frames': 2872, 'interceptor': 44, 'insect': 64, 'heavy': 5, 'wedge': 64, 'salvos': {'5': 3, '3': 12}, 'hostile_new_slots': 475, 'peak_air': 10, 'peak_bullets': 16, 'peak_visible_cells_per_line': 14, 'lines_over_16_total': 0}
+{'stage': 5, 'frames': 2872, 'interceptor': 71, 'insect': 89, 'heavy': 6, 'wedge': 23, 'salvos': {'5': 6, '3': 11}, 'hostile_new_slots': 426, 'peak_air': 10, 'peak_bullets': 16, 'peak_visible_cells_per_line': 13, 'lines_over_16_total': 0}
+
+Bancos de recursos originales 1..19 (excepto 7, tablas de código), bancos compartidos 105..111 y fuentes rc_logic/event_logic: idénticos a V1.0.
+Sin exceso de 16 celdas visibles de sprite por línea en el muestreo del SAT durante estos recorridos. No es validación de raster ni de ciclo exacto.
+Pendiente: experiencia de juego real en emulador y hardware.

@@ -7,7 +7,8 @@ W=lambda n:struct.pack('<H',n)
 c=bytearray(); labels={}; fixes=[]
 def e(*v):c.extend(v)
 def word(v):c.extend(W(v))
-def label(n):labels[n]=0xe000+len(c)
+code_base=0xe000
+def label(n):labels[n]=code_base+len(c)
 def jump(op,n):e(op);fixes.append((len(c),n,'abs'));word(0)
 def br(op,n):e(op);fixes.append((len(c),n,'rel'));e(0)
 def lda(v):e(0xa9,v)
@@ -228,6 +229,7 @@ def ipos(z,offset):zp(0xb5,z);e(0x18,0x69,offset);sta(2);lda(0);e(0x69,0);sta(3)
 def hidden():e(0x13,0,0x23,0,0x13,0,0x23,0)
 def drawpool(name,n,active,xx,yy,pattern,fx=False,anim=False):
  e(0xa2,0);label(name);zp(0xb5,active);br(0xf0,name+'_hide');
+ if active==HA:br(0x30,name+'_hide')
  if fx:zp(0xd6,active)
  ipos(yy,64);ipos(xx,32);jump(0x4c,name+'_attr');label(name+'_hide');hidden();label(name+'_attr');
  if anim:
@@ -243,7 +245,7 @@ def drawpool(name,n,active,xx,yy,pattern,fx=False,anim=False):
  e(0xe8,0xe0,n);far(0xd0,name)
 drawpool('draw_hostiles',B,HA,HX,HY,ids['enemy_shot'])
 drawpool('draw_shots',S,SA,SX,SY,ids['shot'])
-load(BSTATE);e(0xc9,2);br(0x90,'draw_regular');e(0xc9,5);br(0xb0,'draw_regular');jump(0x20,'draw_boss');jump(0x4c,'actors_drawn');label('draw_regular');drawpool('draw_actors',AIR,EA,EX,EY,ids['interceptor0'],anim=True);label('actors_drawn')
+load(BSTATE);e(0xc9,2);br(0x90,'draw_regular');e(0xc9,5);br(0xb0,'draw_regular');jump(0x20,'draw_boss');jump(0x4c,'actors_drawn');label('draw_regular');mapbank(114,4);jump(0x20,'air_draw');mapbank(105,4);label('actors_drawn')
 # Ground SAT entries (same 16x16 footprint, dedicated palette 3).
 e(0xa2,0);load(BSTATE);e(0xc9,2);br(0x90,'draw_ground');e(0xc9,5);br(0xb0,'draw_ground');e(0xa2,8);label('draw_ground');ax(0xbd,GV);br(0xf0,'ground_hide')
 for a,delta in ((GY,64),(GX,32)):
@@ -276,20 +278,7 @@ zp(0xe6,CLOCK);e(0xa2,0);label('shot_update');zp(0xb5,SA);br(0xf0,'shot_next');z
 zp(0xa5,FIRECOOL);br(0xf0,'fire_check');zp(0xc6,FIRECOOL);jump(0x4c,'shotdone');label('fire_check');zp(0xa5,TEMP);e(0x29,1);far(0xd0,'shotdone');lda(6);zp(0x85,AT0);lda(7);zp(0x85,FIRECOOL);load(WEAPON);br(0xf0,'fire_single');e(0xc9,1);br(0xf0,'fire_double');lda(0);sta(DIRECTION);lda(8);jump(0x20,'new_shot');lda(255);sta(DIRECTION);lda(1);jump(0x20,'new_shot');lda(1);sta(DIRECTION);lda(15);jump(0x20,'new_shot');jump(0x4c,'shotdone');label('fire_double');stz(DIRECTION);lda(3);jump(0x20,'new_shot');lda(13);jump(0x20,'new_shot');jump(0x4c,'shotdone');label('fire_single');stz(DIRECTION);lda(8);jump(0x20,'new_shot');label('shotdone')
 # Wave scenes: 6 entries, staggered, 96 frame cadence. 4 families of formation.
 # Spawn schedule 0,8,16,24,32,40; no spawns during remaining 56 frames.
-load(BSTATE);far(0xd0,'spawn_done');load(OVER);far(0xd0,'spawn_done');zp(0xa5,WAVE);e(0x29,1);far(0xd0,'spawn_done');zp(0xa5,TICK);e(0xc9,32);far(0xb0,'spawn_done');e(0x29,7);far(0xd0,'spawn_done');e(0xa2,0);label('spawn_loop');zp(0xb5,EA);br(0xf0,'spawn_slot');e(0xe8,0xe0,AIR);br(0xd0,'spawn_loop');jump(0x4c,'spawn_done');label('spawn_slot');lda(0);ax(0x9d,AIR_POSE);zp(0x74,AGE);lda(1);zp(0x95,EA);lda(2);zp(0x95,HP);lda(24);zp(0x95,EY);zp(0xa5,WAVE);e(0x29,4);zp(0x95,MODE);br(0xf0,'syria_air_left');lda(216);jump(0x4c,'syria_air_x');label('syria_air_left');lda(24);label('syria_air_x');zp(0x95,EX);zp(0xe6,ORD)
-label('spawn_done');zp(0xe6,TICK);zp(0xa5,TICK);e(0xc9,96);br(0x90,'wave_clock_done');zp(0x64,TICK);zp(0x64,ORD);zp(0xe6,WAVE);label('wave_clock_done')
-# Actor updates. Individual age drives motion rather than global clock.
-e(0xa2,0);label('actor_loop');zp(0xb5,EA);far(0xf0,'actor_next');zp(0xf6,AGE);zp(0xf6,EY);zp(0xb5,EY);e(0xc9,222);br(0x90,'actor_move');zp(0x74,EA);jump(0x4c,'actor_next');label('actor_move');zp(0xb5,EX);ax(0x9d,AIR_PREVX);zp(0xb5,MODE);e(0x29,7);br(0xf0,'snake_motion');e(0xc9,4);br(0xf0,'snake_motion');e(0xc9,1);br(0xf0,'block_motion');e(0xc9,2);br(0xf0,'rain_motion');e(0xc9,5);far(0xf0,'kamikaze_motion');e(0xc9,6);far(0xf0,'sniper_motion');e(0xc9,7);far(0xf0,'bonus_motion');jump(0x4c,'pin_motion');label('rain_motion');zp(0xf6,EY);jump(0x4c,'actor_coll')
-label('snake_motion');zp(0xb5,AGE);e(0x29,0x40);br(0xf0,'snake_first');zp(0xb5,MODE);e(0x29,7);br(0xf0,'move_left');jump(0x4c,'move_right');label('snake_first');zp(0xb5,MODE);e(0x29,7);br(0xf0,'move_right');jump(0x4c,'move_left')
-label('block_motion');zp(0xa5,CLOCK);e(0x29,0x20);br(0xf0,'move_right');jump(0x4c,'move_left');label('pin_motion');zp(0xb5,AGE);e(0xc9,50);br(0xb0,'pin_exit');zp(0xb5,EX);e(0xc9,128);br(0x90,'pin_right');zp(0xd6,EX);jump(0x4c,'move_left');label('pin_right');zp(0xf6,EX);jump(0x4c,'move_right');label('pin_exit');zp(0xf6,EY);jump(0x4c,'actor_coll');label('move_left');zp(0xb5,EX);e(0xc9,5);far(0x90,'actor_coll');zp(0xd6,EX);jump(0x4c,'actor_coll');label('move_right');zp(0xb5,EX);e(0xc9,234);far(0xb0,'actor_coll');zp(0xf6,EX)
-jump(0x4c,'actor_coll');label('kamikaze_motion');zp(0xb5,AGE);e(0xc9,24);far(0x90,'actor_coll');e(0xc9,36);br(0xb0,'kamikaze_go');zp(0xd6,EY);jump(0x4c,'actor_coll');label('kamikaze_go');br(0xd0,'kamikaze_locked');zp(0xa5,CX);e(0x18,0x69,8);ax(0x9d,0x2450);label('kamikaze_locked');zp(0xf6,EY);zp(0xf6,EY);zp(0xb5,EX);ax(0xdd,0x2450);far(0xf0,'actor_coll');far(0x90,'move_right');jump(0x4c,'move_left')
-label('sniper_motion');zp(0xb5,AGE);e(0xc9,50);far(0x90,'actor_coll');e(0xc9,82);br(0xb0,'sniper_retreat');zp(0xd6,EY);jump(0x4c,'actor_coll');label('sniper_retreat');zp(0xb5,EY);e(0xc9,26);br(0xb0,'sniper_rise');zp(0x74,EA);jump(0x4c,'actor_next');label('sniper_rise');zp(0xd6,EY);zp(0xd6,EY);zp(0xd6,EY);jump(0x4c,'actor_coll')
-label('bonus_motion');zp(0xb5,EX);e(0xc9,234);br(0x90,'bonus_advance');zp(0x74,EA);jump(0x4c,'actor_next');label('bonus_advance');zp(0xf6,EX);zp(0xf6,EX);zp(0xf6,EX);jump(0x4c,'actor_coll');label('actor_coll');zp(0xb5,EX);ax(0xdd,AIR_PREVX);br(0xf0,'air_center');br(0x90,'air_left');lda(2);jump(0x4c,'air_pose_store');label('air_left');lda(1);jump(0x4c,'air_pose_store');label('air_center');lda(0);label('air_pose_store');ax(0x9d,AIR_POSE);e(0xa0,0);label('player_shot_coll');ay(0xb9,SA);br(0xf0,'next_ps');near(EX,SX,11,'next_ps',True,True);near(EY,SY,11,'next_ps',True,True);lda(0);ay(0x99,SA);zp(0xd6,HP);far(0xd0,'actor_next');zp(0x74,EA);zp(0xe6,SCORE);lda(8);zp(0x85,AT2);lda(18);zp(0x95,FA);zp(0xb5,EX);zp(0x95,FX);zp(0xb5,EY);zp(0x95,FY);sta(KILLY);zp(0xb5,EX);sta(KILLX);jump(0x20,'award');jump(0x4c,'actor_next');label('next_ps');e(0xc8,0xc0,S);br(0xf0,'body_coll');jump(0x4c,'player_shot_coll')
-label('body_coll');zp(0xa5,INV);far(0xd0,'actor_next');zp(0xa5,CX);e(0x18,0x69,9);zp(0x85,TEMP);near(EX,TEMP,9,'actor_next',True);zp(0xa5,PY);e(0x18,0x69,8);zp(0x85,TEMP);near(EY,TEMP,9,'actor_next',True);jump(0x20,'hurt');label('actor_next');e(0xe8,0xe0,N);br(0xf0,'actors_done');jump(0x4c,'actor_loop');label('actors_done')
-# Enemy bullets: 8-slot pool, fixed horizontal direction on spawn, vertical speed 2.
-e(0xa2,0);label('hostile_loop');zp(0xb5,HA);far(0xf0,'hostile_next');zp(0xb5,HY);e(0x18);ax(0x7d,HVD);zp(0x95,HY);e(0xc9,24);br(0x90,'hostile_offscreen');e(0xc9,222);br(0x90,'hostile_move');label('hostile_offscreen');zp(0x74,HA);jump(0x4c,'hostile_next');label('hostile_move');zp(0xb5,HD);br(0xf0,'hostile_hit');e(0xc9,1);br(0xf0,'hostile_right');zp(0xb5,HX);br(0xf0,'hostile_kill');zp(0xd6,HX);jump(0x4c,'hostile_hit');label('hostile_right');zp(0xb5,HX);e(0xc9,239);br(0xb0,'hostile_kill');zp(0xf6,HX);jump(0x4c,'hostile_hit');label('hostile_kill');zp(0x74,HA);jump(0x4c,'hostile_next');label('hostile_hit');zp(0xa5,INV);far(0xd0,'hostile_next');zp(0xa5,CX);e(0x18,0x69,9);zp(0x85,TEMP);near(HX,TEMP,2,'hostile_next',True);zp(0xa5,PY);e(0x18,0x69,8);zp(0x85,TEMP);near(HY,TEMP,2,'hostile_next',True);zp(0x74,HA);jump(0x20,'hurt');label('hostile_next');e(0xe8,0xe0,B);br(0xf0,'hostile_done');jump(0x4c,'hostile_loop');label('hostile_done')
-# Fire from rotating actor slot every 12 frames; avoid projectiles spawned near player.
-load(BSTATE);far(0xd0,'enemy_done');zp(0xa5,CLOCK);e(0x29,7);far(0xd0,'enemy_done');e(0xa2,0);label('find_bullet');zp(0xb5,HA);br(0xf0,'bullet_slot');e(0xe8,0xe0,B);br(0xd0,'find_bullet');jump(0x4c,'enemy_done');label('bullet_slot');zp(0xa4,PHASE);lda(N);zp(0x85,COUNT);label('find_shooter');ay(0xb9,EA);br(0xf0,'next_shooter');ay(0xb9,MODE);e(0x29,0x80);br(0xd0,'next_shooter');ay(0xb9,EY);e(0xc9,128);br(0x90,'shooter_found');label('next_shooter');e(0xc8,0xc0,N);br(0x90,'shooter_wrap');e(0xa0,0);label('shooter_wrap');zp(0xc6,COUNT);br(0xd0,'find_shooter');jump(0x4c,'enemy_done');label('shooter_found');lda(2);ax(0x9d,HVD);lda(7);zp(0x85,AT1);lda(1);zp(0x95,HA);ay(0xb9,EX);zp(0x95,HX);ay(0xb9,EY);zp(0x95,HY);zp(0xb5,HX);e(0x38);zp(0xe5,CX);e(0x18,0x69,12,0xc9,24);br(0x90,'hostile_straight');zp(0xb5,HX);zp(0xc5,CX);br(0x90,'hostile_aim_right');lda(2);jump(0x4c,'hostile_dir');label('hostile_aim_right');lda(1);jump(0x4c,'hostile_dir');label('hostile_straight');lda(0);label('hostile_dir');zp(0x95,HD);e(0xc8,0xc0,N);br(0x90,'phase_ok');e(0xa0,0);label('phase_ok');zp(0x84,PHASE);label('enemy_done');load(DEAD);br(0xd0,'inv_done');zp(0xa5,INV);br(0xf0,'inv_done');zp(0xc6,INV);label('inv_done')
+mapbank(114,4);jump(0x20,'air_update');mapbank(105,4);load(DEAD);br(0xd0,'inv_done');zp(0xa5,INV);br(0xf0,'inv_done');zp(0xc6,INV);label('inv_done')
 jump(0x20,'ground_update');jump(0x20,'turret_update');jump(0x20,'item_update')
 # PSG tick, independent channels for laser, hostile, and explosion body/noise.
 # Called before SAT/raster; no blocking delay, no DDA playback.
@@ -337,7 +326,7 @@ zp(0xa5,PY);e(0x18,0x69,8);ax(0xdd,GY);br(0x90,'g_up');e(0x38);ax(0xfd,GY);zp(0x
 # Pick cardinal direction to display according to dominant axis. Aim uses both axes if outside deadzone.
 zp(0xa5,GDX);zp(0xc5,GDY);br(0xb0,'g_face');zp(0xa5,GTMP);zp(0x85,GDIR);label('g_face');zp(0xa5,GDX);e(0xc9,10);br(0xb0,'g_h_ok');zp(0x64,TARGET);label('g_h_ok');zp(0xa5,GDY);e(0xc9,10);br(0xb0,'g_v_ok');zp(0x64,COUNT);label('g_v_ok');zp(0xa5,TARGET);zp(0x05,COUNT);far(0xf0,'ground_next')
 # Search hostile projectile pool. X saved in GTMP, Y = soldier index.
-e(0x8a,0xa8);zp(0x85,GTMP);e(0xa2,0);label('g_bullet_find');zp(0xb5,HA);br(0xf0,'g_bullet_slot');e(0xe8,0xe0,B);br(0xd0,'g_bullet_find');jump(0x4c,'g_fire_restore');label('g_bullet_slot');lda(1);zp(0x95,HA);zp(0x85,GSHOOT);lda(7);zp(0x85,AT1);ax(0xb9,GX);zp(0x95,HX);ax(0xb9,GY);zp(0x95,HY);zp(0xa5,TARGET);zp(0x95,HD);zp(0xa5,COUNT);ax(0x9d,HVD);zp(0xa5,GDIR);e(0x0a);ax(0x99,GAIM);ax(0x99,GP);lda(8);ax(0x99,GAT);label('g_fire_restore');zp(0xa6,GTMP)
+e(0x8a,0xa8);zp(0x85,GTMP);e(0xa2,0);label('g_bullet_find');zp(0xb5,HA);br(0xf0,'g_bullet_slot');e(0xe8,0xe0,B);br(0xd0,'g_bullet_find');jump(0x4c,'g_fire_restore');label('g_bullet_slot');jump(0x20,'difficulty_bullet');zp(0x85,GSHOOT);lda(7);zp(0x85,AT1);ax(0xb9,GX);zp(0x95,HX);ax(0xb9,GY);zp(0x95,HY);zp(0xa5,TARGET);zp(0x95,HD);zp(0xa5,COUNT);ax(0x9d,HVD);zp(0xa5,GDIR);e(0x0a);ax(0x99,GAIM);ax(0x99,GP);lda(8);ax(0x99,GAT);label('g_fire_restore');zp(0xa6,GTMP)
 label('ground_next');e(0xe8,0xe0,G);far(0xd0,'ground_loop');e(0x60)
 # Extended RC gameplay routines (source is executed in this assembler's namespace).
 exec((P/'rc_logic.py').read_text(),globals())
@@ -345,12 +334,34 @@ exec((P/'event_logic.py').read_text(),globals())
 # Title animation runs only in VBlank. COUNT saturates at 8 after the fade.
 label('title_effect');zp(0xa5,COUNT);e(0xc9,8);br(0xb0,'title_pulse');zp(0xa5,TICK);e(0x29,3);br(0xd0,'title_fx_done');zp(0xa5,COUNT);e(0x0a,0x0a,0x0a,0x0a,0x0a,0xaa);zp(0xe6,COUNT);lda(16);sta(0x402);stz(0x403);e(0xa0,16);label('title_fade_loop');ax(0xbd,0x8100);sta(0x404);e(0xe8);ax(0xbd,0x8100);sta(0x405);e(0xe8,0x88);br(0xd0,'title_fade_loop');e(0x60)
 label('title_pulse');zp(0xa5,TICK);e(0x29,7);br(0xd0,'title_fx_done');zp(0xa5,TICK);e(0x29,0x38,0x0a,0x0a,0xaa);lda(16);sta(0x402);stz(0x403);e(0xa0,16);label('title_pulse_loop');ax(0xbd,0x8200);sta(0x404);e(0xe8);ax(0xbd,0x8200);sta(0x405);e(0xe8,0x88);br(0xd0,'title_pulse_loop');label('title_fx_done');e(0x60)
+# V1.1: separate MPR2 bank for the air director, SAT and projectile logic.
+air_main,air_main_fixes=c,fixes
+c=bytearray();fixes=[];code_base=0x4000
+exec((P/'air_original.py').read_text(),globals())
+exec((P.parent/'air_v11.py').read_text(),globals())
+air_code,air_fixes=c,fixes
+c,fixes=air_main,air_main_fixes;code_base=0xe000
+# HA=1 is a real bullet; HA=$80 is a non-rendered, non-colliding reserved slot.
+# Retaining the lifetime of discarded shots keeps the normal emission cadence and
+# prevents easy mode from compensating for reduced fire by allocating more slots.
+# Return A=1 and preserve X/Y/C as at the original LDA #1 / STA HA,X sites.
+label('difficulty_bullet');load(0x2f0d);br(0xf0,'difficulty_live');load(0x2f0e);e(0x49,1);sta(0x2f0e);br(0xd0,'difficulty_ghost');label('difficulty_live');lda(1);zp(0x95,HA);e(0x60);label('difficulty_ghost');lda(0x80);zp(0x95,HA);lda(1);e(0x60)
+# V1.2.1: independent boss difficulty counter; preserve X/Y and carry.
+# Retain seven bullets in every ten valid allocations (discard positions 1,4,7).
+label('difficulty_boss');load(0x2f0d);br(0xf0,'difficulty_live');e(0xee);word(0x2f0f);load(0x2f0f);e(0x49,10);br(0xd0,'boss_rate_nonwrap');stz(0x2f0f);jump(0x4c,'difficulty_live');label('boss_rate_nonwrap');e(0x49,11);br(0xf0,'difficulty_ghost');e(0x49,5);br(0xf0,'difficulty_ghost');e(0x49,3);br(0xf0,'difficulty_ghost');jump(0x4c,'difficulty_live')
 label('irq');load(0);e(0x40)
 for p,n,t in fixes:
  a=labels[n]
  if t=='abs':c[p:p+2]=W(a)
  else:
   v=a-(0xe000+p+1);assert -128<=v<=127,(n,v);c[p]=v&255
+for p,n,t in air_fixes:
+ a=labels[n]
+ if t=='abs':air_code[p:p+2]=W(a)
+ else:
+  v=a-(0x4000+p+1);assert -128<=v<=127,(n,v);air_code[p]=v&255
+assert len(air_code)<=8192
+(P/'air_bank.bin').write_bytes(air_code)
 assert len(c)<0x1ff6
 rom=bytearray(262144);rom[:len(c)]=c
 for i in range(4):rom[0x1ff6+i*2:0x1ff8+i*2]=W(labels['irq'])

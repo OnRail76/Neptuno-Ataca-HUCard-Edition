@@ -1,7 +1,7 @@
 from pathlib import Path
 import json,struct
 P=Path(__file__).resolve().parent
-ns={}; s=(P/'fase1'/'smoke_cpu.py').read_text().split('# Boot title')[0];s=s.replace("P=Path(__file__).parent",f'P=Path({str(P)!r})').replace("ROM=(P/'NEPTUNO_ATACA_PCE_FASE1_RC6.pce').read_bytes(); L=json.loads((P/'symbols.json').read_text())","ROM=(P/'NEPTUNO_ATACA_PCE_V1.0.pce').read_bytes(); L=json.loads((P/'campaign_symbols.json').read_text())['stages'][0]['symbols']").replace('return 0xff if self.port&1 else self.pad','return self.directions if self.port&1 else self.pad').replace('self.pad=0xff;','self.pad=0xff;self.directions=0xff;')
+ns={}; s=(P/'fase1'/'smoke_cpu.py').read_text().split('# Boot title')[0];s=s.replace("P=Path(__file__).parent",f'P=Path({str(P)!r})').replace("ROM=(P/'NEPTUNO_ATACA_PCE_FASE1_RC6.pce').read_bytes(); L=json.loads((P/'symbols.json').read_text())","ROM=(P/'NEPTUNO_ATACA_PCE_V1.2.1.pce').read_bytes(); L=json.loads((P/'campaign_symbols.json').read_text())['stages'][0]['symbols']").replace('return 0xff if self.port&1 else self.pad','return self.directions if self.port&1 else self.pad').replace('self.pad=0xff;','self.pad=0xff;self.directions=0xff;')
 exec(s,ns);CPU=ns['CPU']; M=json.loads((P/'campaign_symbols.json').read_text());S=[x['symbols'] for x in M['stages']];H=M['helper']
 def boot():
  c=CPU();c.run(S[0]['title_frame'],limit=1000000);return c

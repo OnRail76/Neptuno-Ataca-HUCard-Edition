@@ -1,0 +1,13 @@
+NEPTUNO ATACA — HUCard Edition V1.1 (prueba)
+Tony C. Ware · The Ultimate Euroshooter
+
+Base: V1.0 oficial, intacta. Esta revisión aún no ha sido aprobada por el director.
+Se amplía el director de combate aéreo: los sprites originales bomber y skull, ya presentes en la ROM, ahora tienen lógica propia. Se mantienen los cinco mapas, 6 jefes, danmaku de jefes, música, final, HUD, controles y efectos. Los insectos cruzan lateralmente 2 píxeles por cuadro y alternan su desplazamiento cada 32 cuadros, descendiendo a 1/2 px adicional por cuadro (1.5 px/cuadro de media). El pesado mide 32 x 16, tiene 8/9/10/11/12 HP según fase, baja a altura de combate, se detiene y sale; dispara hasta 3 abanicos de 3 balas, o 5 desde Siria si hay espacio. Cada salva puede esperar dentro de una ventana de 24 cuadros y nunca se emite parcialmente. Se usan los 16 proyectiles existentes. El número de pesados previstos es 2/3/4/5/6. Las oleadas pueden variar por el comportamiento del jugador; las cifras de la tabla son del recorrido de diagnóstico, sin disparar y con invencibilidad.
+
+Motor: 5 bancos adicionales de código en ROM física 112-116, MPR2 temporal, restaurando banco 105 para audio y campaña. ROM única de 1 MiB. No ejecutar los objetos intermedios de las carpetas faseN: están enlazados a la ROM completa.
+
+Compilación: Python 3, Pillow, numpy, scikit-learn (importado por el enlazador). Desde la raíz: python build_campaign.py.
+Pruebas: python test_campaign.py; python test_revision3.py; python test_music.py; python test_air_damage.py; python test_air_v11.py 0 (repetir 1, 2, 3, 4).
+Las pruebas son de ejecución funcional de código HuC6280, no un emulador de vídeo o audio ciclo-exacto. La prueba de Barcelona fuerza la derrota del subjefe después de comprobar el inicio del combate; test_revision3 verifica por separado los 80 impactos, destrucción y reanudación. La prueba de presión no es una partida humana. Validar visualmente y de oído en emulador/hardware. Los datos del final y música y bancos de recursos originales coinciden byte a byte con V1.0.
+
+Selector secreto: abajo, abajo, RUN en título; izquierda/derecha; RUN. Invencibilidad activa. RUN normal inicia la primera fase. Cruceta y botón I para disparar.

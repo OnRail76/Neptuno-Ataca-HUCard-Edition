@@ -1,0 +1,12 @@
+NEPTUNO ATACA — HUCard Edition V1.2.1
+THE ULTIMATE EUROSHOOTER · Tony C. Ware
+
+NOVEDAD: selección de dificultad en el título. Izquierda/derecha para elegir NORMAL o FÁCIL; RUN para empezar. NORMAL (por defecto) conserva la V1.2 aprobada. FÁCIL anula una de cada dos balas hostiles en interceptores, cuñas, insectos, pesados, torretas y actores terrestres. Los seis combates contra jefes conservan siete de cada diez emisiones válidas, con contador independiente reiniciado al entrar en combate. Se mantiene la alternancia durante la campaña, por lo que para N emisiones originales se conservan floor(N/2) balas reales. Un número impar se redondea según la paridad acumulada. Los proyectiles anulados reservan su ranura y recorren internamente la trayectoria original sin dibujarse ni hacer daño: el director no compensa la reducción de balas con más emisiones. El rayo especial del Eiffel Mutante no es una bala y no se modifica. Los contactos con enemigos, vidas, HP, armas del jugador, oleadas, arte, música, final y jefes permanecen sin cambios. Al regresar al título tras game over/final, el modo por defecto vuelve a NORMAL.
+
+Selector secreto: abajo, abajo, RUN; izquierda/derecha para fase, RUN. Conserva el modo de dificultad elegido antes de abrir el selector. Cruceta y botón I para disparar durante el juego.
+
+ROM de 1 MiB. La V1.1 anterior se conserva fuera de este paquete; sus estadísticas y documentación histórica están en HISTORIAL_V1.1.
+
+Compilación: Python 3 con Pillow, numpy, scikit-learn. Desde la raíz: python build_campaign.py. Los objetos intermedios de faseN no son ROM autónomas.
+Pruebas: python test_campaign.py; python test_revision3.py; python test_music.py; python test_air_damage.py; python test_difficulty.py. Para comparar con el ZIP original V1.2: python test_normal_reference.py /ruta/NEPTUNO_ATACA_PCE_V1.2_PRUEBA.zip.
+Pruebas funcionales del código HuC6280, no certificación en emulador ciclo-exacto o hardware. La cantidad total de balas en una partida humana puede variar por los enemigos destruidos, impactos y duración de cada combate. El criterio exacto es floor(N/2) para enemigos comunes y floor(7*N/10) por combate de jefe; las fracciones se redondean hacia abajo.
