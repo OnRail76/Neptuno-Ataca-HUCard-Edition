@@ -33,7 +33,7 @@ La ROM pública es la V1.2.1. Los objetos intermedios de fase no son ROM autóno
 
 ## Edición histórica y material artístico
 
-- [Release V1.0](https://github.com/OnRail76/Neptuno-Ataca-HUCard-Edition/releases/tag/v1.0): edición de archivo completa, fuentes y ROM originales.
+- [Edición definitiva V1.2.1](https://github.com/OnRail76/Neptuno-Ataca-HUCard-Edition/releases/download/v1.2.1/NEPTUNO_ATACA_PCE_V1.2.1_EDICION_DEFINITIVA.zip): juego, fuentes, arte, audio e historia.
 - [Dossier histórico V1.0](06_DOCUMENTACION/NEPTUNO_ATACA_PCE_V1.0_DOSSIER.pdf) · 34 páginas. Las dificultades nuevas se documentan en las instrucciones V1.2.1.
 - [Carátulas](02_CARATULAS) · [Atlas](03_ATLAS) · [Audio](04_AUDIO) · [Historia](05_HISTORIA).
 
